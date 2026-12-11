@@ -1,0 +1,5 @@
+# Goodix GXFP3200 SPI fingerprint sensor: bind spidev so the libfprint TOD driver can find it.
+# Same form as the rules libfprint generates for its SPI drivers (70-libfprint-2.rules).
+# The match ends with "*": on the Unowhy Y13 the ACPI node also has a _CID, so its MODALIAS
+# is "acpi:GXFP3200:GXFP3200:" rather than "acpi:GXFP3200:".
+ACTION=="add|change", SUBSYSTEM=="spi", ENV{MODALIAS}=="acpi:GXFP3200:*", RUN{builtin}+="kmod load spi:spidev", RUN+="/bin/sh -c 'echo spidev > %S%p/driver_override && echo %k > %S%p/subsystem/drivers/spidev/bind'"

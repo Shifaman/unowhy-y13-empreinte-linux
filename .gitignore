@@ -1,0 +1,7 @@
+# compilation
+*.so
+*.o
+# résultats du diagnostic : ce sont des images d'empreintes, à ne jamais publier
+tools/resultats-*/
+*.bin
+*.pgm
