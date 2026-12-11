@@ -1,17 +1,30 @@
-# Lecteur d'empreinte de l'Unowhy Y13 sous Linux
+# Lecteur d'empreinte de l'Unowhy Y13 (modèle 2020) sous Linux
 
 *[English summary below](#english-summary)*
 
 Un pilote Linux pour le capteur d'empreinte **Goodix GXFP3200, puce 0x220F** (80 × 64 pixels)
-de l'**Unowhy Y13**. Ce capteur ne marchait que sous Windows. Avec ce pilote, il marche avec
-la pile standard de Linux (`fprintd`) : enregistrement des doigts, déverrouillage de l'écran,
-`sudo`, et connexion à la session.
+de l'**Unowhy Y13 de 2020**. Ce capteur ne marchait que sous Windows. Avec ce pilote, il marche
+avec la pile standard de Linux (`fprintd`) : enregistrement des doigts, déverrouillage de
+l'écran, `sudo`, et connexion à la session.
 
-> **Expérimental.** Testé sur un seul PC : Unowhy Y13 (modèle Y13G010S4EI, Celeron N4100),
-> Linux Mint 22.3 XFCE, noyau 7.0, libfprint 1.94.7+tod1. Les retours d'autres Y13 sont les
-> bienvenus (ouvre un ticket, mais sans jamais y joindre d'images d'empreinte).
+> **Uniquement pour les Y13 de 2020** (par exemple la référence Y13G010S4EI).
+> **Ça ne marche pas sur les modèles plus récents.**
 
-## Est-ce que ton PC a ce capteur ?
+> **Expérimental.** Testé sur un seul PC : Unowhy Y13 de 2020 (référence Y13G010S4EI, BIOS du
+> 06/06/2020, Celeron N4100), Linux Mint 22.3 XFCE, noyau 7.0, libfprint 1.94.7+tod1. Les retours
+> d'autres Y13 de 2020 sont les bienvenus (ouvre un ticket, mais sans jamais y joindre d'images
+> d'empreinte).
+
+## Est-ce que ton PC est compatible ?
+
+Vérifie la référence et la date du BIOS de ton Y13 :
+
+```bash
+cat /sys/class/dmi/id/product_name /sys/class/dmi/id/bios_date
+```
+
+Il faut un Y13 de 2020 (BIOS daté de 2020, référence comme `Y13G010S4EI`). Vérifie ensuite
+qu'il a bien le capteur :
 
 ```bash
 ls /sys/bus/spi/devices/ | grep GXFP3200
@@ -19,8 +32,7 @@ ls /sys/bus/spi/devices/ | grep GXFP3200
 
 Si `spi-GXFP3200:00` s'affiche, c'est la bonne famille de capteur. Il existe plusieurs puces
 sous ce même nom : le script d'installation lit l'identifiant de la tienne et **n'installe
-rien** si ce n'est pas une 0x220F. D'autres modèles de Y13 peuvent avoir une autre puce,
-voire un autre capteur.
+rien** si ce n'est pas une 0x220F. Sur un Y13 plus récent, il s'arrête donc sans rien changer.
 
 ## Installation (Linux Mint 22, Ubuntu 24.04 et dérivés)
 
@@ -136,10 +148,11 @@ matériel.
 ## English summary
 
 Linux driver (libfprint TOD module) for the **Goodix GXFP3200 fingerprint sensor, chip ID
-0x220Fxx** (80 × 64 px, Goodix "Milan" sensor type 12) found in the **Unowhy Y13** laptop.
+0x220Fxx** (80 × 64 px, Goodix "Milan" sensor type 12) found in the **2020 Unowhy Y13** laptop
+(e.g. Y13G010S4EI). **It does not work on newer Y13 models.**
 Adapted from [enBeg-Code/goodix-milan-driver](https://github.com/enBeg-Code/goodix-milan-driver)
 (chip 0x2202) using the 0x2208 init/capture registers from its PR #1. Frame: 80 rows × 102 bytes
 (64 px + 6 padding) + CRC-32/MPEG-2 = 8164 bytes; one readout channel in four saturates with this
-configuration and is interpolated. Tested on one Y13 (Linux Mint 22.3, libfprint 1.94.7+tod1).
+configuration and is interpolated. Tested on one 2020 Y13 (Linux Mint 22.3, libfprint 1.94.7+tod1).
 Install with `sudo ./install.sh` (it checks the chip ID and installs nothing on other chips).
 See [docs/PROTOCOLE-0x220F.md](docs/PROTOCOLE-0x220F.md) for the protocol notes.

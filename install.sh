@@ -1,5 +1,6 @@
 #!/bin/bash
-# Installe le pilote du capteur d'empreinte Goodix GXFP3200 (puce 0x220F) de l'Unowhy Y13.
+# Installe le pilote du capteur d'empreinte Goodix GXFP3200 (puce 0x220F) de l'Unowhy Y13 de 2020.
+# Ne marche pas sur les Y13 plus récents (le script le détecte et n'installe rien).
 #
 # Ce que fait ce script :
 #   1. installe de quoi compiler (build-essential, libfprint-2-tod-dev) et fprintd ;
@@ -99,7 +100,7 @@ case "$ID" in
     echo "   Puce compatible (0x220Fxx, 80 x 64 pixels)."
     ;;
   *)
-    echo "Ce pilote ne gère que la puce 0x220Fxx, pas $ID. Rien n'a été installé."
+    echo "Ce pilote ne gère que la puce 0x220Fxx des Y13 de 2020, pas $ID. Rien n'a été installé."
     echo "Pour une autre variante, voir tools/diagnostic-capteur.sh et le README."
     annuler_spidev
     exit 2

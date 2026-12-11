@@ -1,6 +1,7 @@
 # Goodix GXFP3200, puce 0x220F : notes techniques
 
-Ce qui a été observé sur le capteur d'un Unowhy Y13 (Y13G010S4EI) depuis Linux, en complément
+Ce qui a été observé sur le capteur d'un Unowhy Y13 de 2020 (Y13G010S4EI, BIOS du 06/06/2020)
+depuis Linux, en complément
 du [PROTOCOL.md](https://github.com/enBeg-Code/goodix-milan-driver/blob/main/docs/PROTOCOL.md)
 d'enBeg-Code (puce 0x2202), dont le protocole de base est repris.
 
